@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile Signal | GitHub profile rater</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="mast"><span>PROFILE SIGNAL</span><span>RATTLE LAB / V0.1.0</span></header>
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">01 / PUBLIC PROFILE REVIEW</p>
+      <h1 id="title">How does your GitHub read?</h1>
+      <p class="lead">See what your public profile says at a glance. Get a score you can check and a few concrete ways to improve it.</p>
+      <form id="lookup" novalidate>
+        <label for="handle">GitHub username</label>
+        <div class="query"><input id="handle" name="handle" maxlength="40" placeholder="e.g. octocat" autocapitalize="none" autocomplete="off" spellcheck="false" required><button type="submit">Rate profile <span aria-hidden="true">↗</span></button></div>
+      </form>
+      <button id="demo" class="text-button" type="button">Try a sample score</button>
+      <p id="status" role="status"></p>
+      <noscript>This local app needs JavaScript to fetch public GitHub data.</noscript>
+    </section>
+    <section id="result" class="result" aria-labelledby="report-title" hidden>
+      <div class="report-head">
+        <div><p class="eyebrow">02 / THE REPORT</p><h2 id="report-title"></h2><a id="profile-link" hidden>Open GitHub profile ↗</a></div>
+        <p class="score"><span id="total"></span><span class="denominator"> / 100</span></p>
+      </div>
+      <div class="categories" id="categories"></div>
+      <div class="next"><h3>What to improve</h3><ul id="suggestions"></ul></div>
+    </section>
+    <details class="method">
+      <summary>How the score works</summary>
+      <p>Profile basics (25): bio 10, display name 10, website field 5. Original projects (25): 5 per eligible project, up to five. Repository labels (30): 4 per project with a description and 2 per project with a known licence, each capped at five. Recent pushes (20): 5 per eligible project pushed in the last 90 days, up to four.</p>
+      <p>The sample starts with up to 20 repositories ordered by latest push, then excludes forks and archived or disabled repositories. The score does not measure code quality, ability, employability or private activity. No followers or stars are scored.</p>
+    </details>
+    <footer>LOCAL EXPERIMENT <span aria-hidden="true">/</span> PUBLIC SIGNALS ONLY <span aria-hidden="true">/</span> NO AI KEY</footer>
+  </main>
+</body>
+</html>
