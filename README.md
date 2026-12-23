@@ -1,5 +1,7 @@
 # Profile Signal
 
+**[Watch the 8 second promo](./promo/promo.mp4)**
+
 A local web app that rates the public presentation of a GitHub profile. The HTTP server, input validation and scoring rules are written in Anthropic's [Rattle](https://github.com/anthropics/rattle), using its Rust dialect (`main.rt`). HTML, CSS and browser JavaScript provide the UI and fetch public GitHub data. No AI calls, GitHub token, server-side GitHub requests or database.
 
 > **Local research demo.** Rattle is an unmaintained, unaudited research preview. This build uses `--unproved`: no formal proof or security guarantee covers it. The server listens on `127.0.0.1` only, accepts a small subset of HTTP/1.1, and is not meant to sit behind a proxy or be exposed to other machines.
