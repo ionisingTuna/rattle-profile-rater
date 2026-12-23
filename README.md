@@ -4,6 +4,10 @@ A local web app that rates the public presentation of a GitHub profile. The HTTP
 
 > **Local research demo.** Rattle is an unmaintained, unaudited research preview. This build uses `--unproved`: no formal proof or security guarantee covers it. The server listens on `127.0.0.1` only, accepts a small subset of HTTP/1.1, and is not meant to sit behind a proxy or be exposed to other machines.
 
+## Screenshots
+
+![Profile Signal showing a fictional profile score of 71 out of 100 and its four scoring categories](./sample-score.png)
+
 ## Get it running
 
 You need x86-64 Linux with AVX2, Bash, a Rattle compiler and its matching built standard library. Anthropic publishes [source bootstrap and library build instructions](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle#building-from-source). The official bootstrap can take four to six hours on the recommended hardware. No compiler, library or build output is vendored here.
