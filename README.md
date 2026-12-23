@@ -33,3 +33,25 @@ The browser fetches the profile and the 20 most recently pushed, owned public re
 ## Tests
 
 With the server running, execute `python3 test_http.py` from the repository root. It checks score boundaries and the sample score, invalid metrics, the loopback host check, routes and response headers.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Browser UI: app.js"] --> B["Fetch public GitHub profile and repo metadata"]
+    B --> C["Summarise public signals in the browser"]
+    A -->|"Use sample instead"| C
+    C -->|"Scoring inputs only"| D["main.rt: score on the local Rattle server"]
+    D --> E["Show score and breakdown in the browser"]
+```
+
+## Local setup
+
+```mermaid
+flowchart TD
+    A["x86-64 Linux with AVX2"] --> B["Rattle compiler and matching standard library"]
+    B --> C["Set RATTLE_BIN and RATTLE_LIB"]
+    C --> D["bash build.sh"]
+    D --> E["Run build/profile-signal on loopback only"]
+    E --> F["Open localhost:4317 or run python3 test_http.py"]
+```
